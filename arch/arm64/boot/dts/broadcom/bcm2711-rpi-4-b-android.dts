@@ -1,0 +1,25 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "raspberrypi,4-model-b";
+
+    /* Android Binder devices */
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            binder: binder {
+                compatible = "android,binder";
+                status = "okay";
+            };
+        };
+    };
+
+    /* chosen bootargs for Android */
+    fragment@1 {
+        target-path = "/chosen";
+        __overlay__ {
+            bootargs = "console=ttyAMA0,115200 androidboot.hardware=rpi4 androidboot.selinux=permissive init=/init";
+        };
+    };
+};
